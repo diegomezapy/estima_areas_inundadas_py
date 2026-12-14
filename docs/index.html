@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Hasta dónde llega el río? · Simulador de crecida del río Paraguay en Asunción</title>
+<meta name="description" content="Mapa abierto para ver qué zonas de Asunción y alrededores quedarían bajo agua según la altura del río Paraguay en el Puerto de Asunción.">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra">
+  <div>
+    <h1>¿Hasta dónde llega el río?</h1>
+    <p class="sub">Simulador de crecida del río Paraguay · Asunción y alrededores</p>
+  </div>
+  <button id="btn-info" class="btn-sec" type="button">Cómo se hizo</button>
+</header>
+
+<main class="contenido">
+  <section class="panel" aria-label="Controles">
+    <div class="nivel">
+      <label for="altura">Altura del río en el Puerto de Asunción</label>
+      <div class="nivel-valor"><span id="altura-txt">6,82</span> m</div>
+      <input id="altura" type="range" min="3.5" max="10.5" step="0.05" value="6.82">
+      <div class="escala"><span>3,5 m</span><span>10,5 m</span></div>
+      <div id="escenarios" class="chips"></div>
+      <p id="escenario-nota" class="nota"></p>
+    </div>
+
+    <div class="resultado">
+      <div class="cifra"><span id="n-edif">–</span></div>
+      <p>edificaciones con el terreno por debajo del agua según el modelo</p>
+      <p class="rango">Con un margen de ±1 m: entre <b id="n-min">–</b> y <b id="n-max">–</b>.</p>
+    </div>
+
+    <details open class="bloque">
+      <summary>Barrios y localidades más afectados</summary>
+      <ol id="lista-barrios" class="lista"></ol>
+    </details>
+
+    <details class="bloque">
+      <summary>Capas del mapa</summary>
+      <label class="op"><input type="radio" name="fondo" value="osm" checked> Mapa de calles (OpenStreetMap)</label>
+      <label class="op"><input type="radio" name="fondo" value="s2"> Satélite 13-dic-2026 (Sentinel-2)</label>
+      <label class="op"><input type="checkbox" id="ver-agua" checked> Zona inundada simulada</label>
+      <label class="op"><input type="checkbox" id="ver-edif" checked> Edificaciones afectadas (al acercar)</label>
+      <label class="op"><input type="checkbox" id="ver-obs"> Agua vista por satélite el 13-dic-2026</label>
+      <label class="op"><input type="checkbox" id="ver-barrios"> Límites de barrios</label>
+    </details>
+
+    <div class="aviso">
+      <b>Es una simulación, no un pronóstico.</b> Sirve para darse una idea de qué zonas son más bajas.
+      Puede equivocarse en ±1 m o más. Ante una emergencia llamá al <b>911</b> y seguí los avisos de la
+      SEN, la DMH y tu municipalidad.
+    </div>
+  </section>
+
+  <section class="mapa-caja">
+    <div id="mapa" aria-label="Mapa"></div>
+    <button id="btn-ubicacion" class="btn-mapa" type="button" title="Ir a mi ubicación">📍 Mi ubicación</button>
+    <div class="leyenda">
+      <div><i class="sw" style="background:#9cc8ff"></i>poca agua</div>
+      <div><i class="sw" style="background:#1f5fd1"></i>más de 2 m</div>
+      <div><i class="sw pto"></i>edificación afectada</div>
+      <div class="ley-tip">Tocá el mapa para ver desde qué altura se inunda ese punto.</div>
+    </div>
+  </section>
+</main>
+
+<dialog id="info">
+  <form method="dialog"><button class="cerrar" aria-label="Cerrar">✕</button></form>
+  <h2>Cómo se hizo</h2>
+  <p>El mapa responde a una pregunta simple: <i>si el río Paraguay sube hasta cierta altura en la escala del
+  Puerto de Asunción, ¿qué terrenos quedan por debajo del agua y conectados con el río?</i></p>
+  <ol>
+    <li><b>Terreno:</b> modelo de elevación Copernicus GLO-30 (30 m). Se toma el valor más bajo en ventanas de
+      90 m para quitar parte de techos y árboles.</li>
+    <li><b>Cauce:</b> el río en la bajante récord (Sentinel-2, 19-oct-2024, −1,07 m).</li>
+    <li><b>Altura sobre el cauce:</b> para cada punto, cuánto tiene que subir el río para que el agua llegue
+      a ese punto por un camino continuo.</li>
+    <li><b>Calibración:</b> se comparó con el agua vista por Sentinel-2 el 13-dic-2026 (6,63 m en el Puerto de
+      Asunción, DMH). El modelo coincide con el agua observada fuera del cauce en un <span id="f1">–</span>
+      (índice F1). Altura de referencia S0 = <span id="s0">–</span> m.</li>
+    <li><b>Edificaciones:</b> huellas de Overture Maps (<span id="n-total">–</span> en la zona). Se cuenta una
+      edificación cuando el terreno donde está queda por debajo del agua simulada.</li>
+  </ol>
+  <h3>Límites importantes</h3>
+  <ul>
+    <li>No es un modelo hidráulico: no considera la Costanera, defensas, terraplenes, bombeos, desagües ni la
+      lluvia. El terreno es de 2011–2015, antes de varias obras de defensa.</li>
+    <li>El error vertical del terreno es de 1 a 3 m. Los números son órdenes de magnitud.</li>
+    <li>Las familias evacuadas suelen ser más que las viviendas con agua adentro: se evacúa antes, cuando el
+      agua corta calles o rodea las casas. Overture puede no tener todas las viviendas de los bañados.</li>
+    <li>Clorinda (Argentina) y otras zonas con anillos de defensa aparecen inundadas aunque estén protegidas.</li>
+  </ul>
+  <h3>Fuentes</h3>
+  <p class="fuentes">Terreno: Copernicus GLO-30 (© DLR e.V. 2010-2014 y © Airbus 2014-2018, provisto bajo
+  el programa Copernicus). Imágenes: Sentinel-2 L2A (Copernicus, datos modificados). Edificaciones y barrios:
+  Overture Maps Foundation (ODbL / CDLA). Mapa base: © colaboradores de OpenStreetMap. Alturas del río: DMH
+  según ABC Color, Hoy y Municipalidad de Asunción (diciembre de 2026). Datos generados el
+  <span id="generado">–</span>.</p>
+  <p class="fuentes">Código abierto: <a href="https://github.com/diegomezapy/estima_areas_inundadas_py">github.com/diegomezapy/estima_areas_inundadas_py</a></p>
+</dialog>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

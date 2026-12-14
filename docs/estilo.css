@@ -1,0 +1,98 @@
+:root {
+  --azul: #1f5fd1;
+  --azul-claro: #e8f0fd;
+  --texto: #1b2430;
+  --suave: #5b6675;
+  --borde: #dde3ea;
+  --fondo: #f6f8fb;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+  display: flex;
+  flex-direction: column;
+}
+.barra {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 18px; background: #0f2d5c; color: #fff;
+}
+.barra h1 { margin: 0; font-size: 1.25rem; }
+.barra .sub { margin: 0; font-size: .85rem; opacity: .85; }
+.btn-sec {
+  background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.6);
+  border-radius: 6px; padding: 6px 12px; cursor: pointer; font: inherit;
+}
+.contenido { flex: 1; display: flex; min-height: 0; }
+.panel {
+  width: 360px; flex: none; overflow-y: auto; padding: 16px; background: #fff;
+  border-right: 1px solid var(--borde);
+}
+.mapa-caja { flex: 1; position: relative; min-height: 0; }
+#mapa { position: absolute; inset: 0; background: #dfe6ee; }
+
+.nivel label { font-weight: 600; font-size: .9rem; color: var(--suave); }
+.nivel-valor { font-size: 2.4rem; font-weight: 700; color: var(--azul); line-height: 1.1; margin: 4px 0; }
+#altura { width: 100%; accent-color: var(--azul); }
+.escala { display: flex; justify-content: space-between; font-size: .75rem; color: var(--suave); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip {
+  border: 1px solid var(--borde); background: #fff; border-radius: 999px; padding: 4px 10px;
+  font: inherit; font-size: .8rem; cursor: pointer;
+}
+.chip b { font-weight: 600; }
+.chip.activo { background: var(--azul); color: #fff; border-color: var(--azul); }
+.chip.actual::after { content: " · hoy"; }
+.nota { font-size: .8rem; color: var(--suave); min-height: 1.2em; margin: 8px 0 0; }
+
+.resultado {
+  margin: 14px 0; padding: 12px 14px; border-radius: 10px; background: var(--azul-claro);
+}
+.resultado .cifra { font-size: 2rem; font-weight: 700; color: var(--azul); }
+.resultado p { margin: 2px 0; }
+.resultado .rango { font-size: .85rem; color: var(--suave); }
+
+.bloque { border-top: 1px solid var(--borde); padding: 10px 0; }
+.bloque summary { font-weight: 600; cursor: pointer; }
+.lista { margin: 8px 0 0; padding-left: 22px; }
+.lista li { padding: 3px 0; cursor: pointer; }
+.lista li:hover .nom { text-decoration: underline; }
+.lista .n { float: right; font-variant-numeric: tabular-nums; color: var(--azul); font-weight: 600; }
+.lista .vacio { list-style: none; margin-left: -22px; color: var(--suave); cursor: default; }
+.op { display: block; padding: 3px 0; cursor: pointer; }
+
+.aviso {
+  margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: #fff6e0;
+  border: 1px solid #f1d58a; font-size: .85rem;
+}
+
+.btn-mapa {
+  position: absolute; top: 10px; right: 10px; z-index: 500; background: #fff; border: 1px solid #bbb;
+  border-radius: 6px; padding: 6px 10px; font: inherit; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.2);
+}
+.leyenda {
+  position: absolute; left: 10px; bottom: 22px; z-index: 500; background: rgba(255,255,255,.93);
+  border-radius: 8px; padding: 8px 10px; font-size: .8rem; box-shadow: 0 1px 4px rgba(0,0,0,.2);
+}
+.leyenda .sw { display: inline-block; width: 14px; height: 10px; margin-right: 6px; vertical-align: middle; }
+.leyenda .pto { width: 9px; height: 9px; border-radius: 50%; background: #e2342b; border: 1.5px solid #fff; box-shadow: 0 0 0 1px #8a1b15; }
+.ley-tip { margin-top: 4px; color: var(--suave); max-width: 190px; }
+
+dialog { max-width: 680px; border: none; border-radius: 12px; padding: 22px 26px; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+dialog::backdrop { background: rgba(10,20,40,.45); }
+dialog h2 { margin-top: 0; }
+dialog .cerrar { position: absolute; top: 10px; right: 12px; border: none; background: none; font-size: 1.2rem; cursor: pointer; }
+.fuentes { font-size: .8rem; color: var(--suave); }
+.popup b { color: var(--azul); }
+
+@media (max-width: 800px) {
+  body { height: auto; display: block; }
+  .contenido { display: flex; flex-direction: column; }
+  .mapa-caja { order: -1; flex: none; height: 62vh; }
+  .panel { width: auto; overflow: visible; border-right: none; border-top: 1px solid var(--borde); }
+  .barra { padding: 8px 12px; }
+  .barra h1 { font-size: 1.05rem; }
+  .ley-tip { display: none; }
+}

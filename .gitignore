@@ -1,0 +1,3 @@
+procesamiento/cache/
+__pycache__/
+*.pyc
